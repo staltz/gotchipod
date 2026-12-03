@@ -1,0 +1,14 @@
+seed 2
+time 2027-03-01 20:00:00
+newpet bunny
+set need hunger 100
+set need happy 100
+set need energy 100
+set need clean 100
+set need health 100
+tick 1
+sample 600
+run 54000
+take
+run 3600
+take

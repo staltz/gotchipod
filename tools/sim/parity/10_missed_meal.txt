@@ -1,0 +1,31 @@
+seed 10
+time 2027-03-01 07:00:00
+newpet bunny
+tick 1
+sample 1800
+repeat 3
+run 1800
+act meal
+act clean
+run 14400
+act meal
+run 21600
+act meal
+act snack
+run 7200
+act clean
+act meal
+run 7200
+run 1800
+run 28800
+end
+run 36000
+repeat 2
+run 28800
+act clean
+run 28800
+act meal
+act snack
+run 28800
+end
+take

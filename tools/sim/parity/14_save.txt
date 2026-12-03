@@ -1,0 +1,50 @@
+seed 14
+time 2027-03-01 07:00:00
+newpet bunny
+name Aino
+tick 1
+sample 3600
+run 7200
+roundtrip
+essentials
+fps on
+volume 2
+dev on
+clicker off
+roundtrip
+essentials
+clicker on
+volume 0
+essentials
+volume 5
+essentials
+volume 1
+essentials
+volume 3
+essentials
+volume 4
+fps off
+essentials
+set coins 900
+buy out_sweater
+buy hat_crown
+buy hat_crown
+buy wp_sky
+equip hat hat_straw
+equip hat none
+equip floor none
+equip wallpaper wp_peach
+run 3600
+roundtrip
+repeat 70
+retire
+newpet random
+name Wiljami
+run 600
+end
+roundtrip
+essentials
+newpet squirrel
+name Åäö
+roundtrip
+essentials

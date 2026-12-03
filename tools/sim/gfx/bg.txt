@@ -1,0 +1,9 @@
+bg #000000
+pattern tile_dots 12 6 #FFE3B8 #FFC98A 1
+rrect 28 34 264 100 14 #FFF7E6 1
+grad 40 44 240 20 #FF8A3D #FFD24A 1
+clip 40 80 240 44
+pattern tile_checks 5 5 #CFE8FF #A9D2F5 1
+noclip
+letterbox 18 #17121F 1
+letterbox 4.5 #FFFFFF 0.5

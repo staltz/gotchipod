@@ -1,0 +1,102 @@
+wander off
+wait 600
+press center
+wait 800
+press center
+wait 5200
+press center
+wait 1500
+name -
+clock 12:00
+pet 1 2 0
+wait 1500
+shot 113_coat_bunny_snow.ppm
+coat 1
+wait 700
+shot 114_coat_bunny_cocoa.ppm
+coat 2
+wait 700
+shot 115_coat_bunny_ash.ppm
+pet 5 2 0
+wait 700
+shot 116_coat_llama_cream.ppm
+coat 1
+wait 700
+shot 117_coat_llama_white.ppm
+coat 2
+wait 700
+shot 118_coat_llama_cocoa.ppm
+pet 1 0 2
+wait 700
+shot 119_coat_bunny_baby_ash.ppm
+pet 5 1 1
+wait 700
+shot 120_coat_llama_young_white.ppm
+pet 0 2 0
+wait 700
+shot 121_coat_dog_adult.ppm
+coat 1
+wait 700
+shot 150_coat_dog_sesame.ppm
+coat 2
+wait 700
+shot 151_coat_dog_black.ppm
+pet 2 2 0
+wait 700
+shot 152_coat_lion_adult.ppm
+pet 3 2 1
+wait 700
+shot 153_coat_squirrel_grey.ppm
+pet 4 1 0
+wait 700
+shot 154_coat_capybara_young.ppm
+pet 6 0 0
+wait 700
+shot 155_coat_panda_baby.ppm
+pet 7 2 0
+wait 700
+shot 156_coat_parrot_scarlet.ppm
+coat 1
+wait 700
+shot 157_coat_parrot_green.ppm
+coat 2
+wait 700
+shot 158_coat_parrot_blue.ppm
+
+wait 300
+pet 0 2 0
+wait 4000
+frame bg walk_r90_a
+wait 70
+shot 200_art_dog_walk_r90_a.ppm
+frame bg walk_l90_b1
+wait 70
+shot 201_art_dog_walk_l90_b1.ppm
+frame bg wave_b
+wait 70
+shot 202_art_dog_wave_b.ppm
+frame bg hop_arms
+wait 70
+shot 203_art_dog_hop_arms.ppm
+frame bg stroke_a ice_stroke_a
+wait 70
+shot 204_art_dog_ice_stroke.ppm
+frame bg bowl mound
+wait 70
+shot 205_art_dog_food.ppm
+frame bg portrait
+wait 70
+shot 206_art_dog_portrait.ppm
+pet 5 1 2
+wait 4000
+frame bg walk_r90_c_tired
+wait 70
+shot 207_art_llama_walk_tired.ppm
+frame bg huff_r
+wait 70
+shot 208_art_llama_huff_r.ppm
+frame bg idle_look_l
+wait 70
+shot 209_art_llama_look_l.ppm
+frame
+wait 100

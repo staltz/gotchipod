@@ -1,0 +1,16 @@
+seed 12
+time 2027-03-01 09:00:00
+newpet panda
+tick 1
+sample 600
+run 3600
+jump 3600
+jump 36000
+act meal
+jump 7200
+jump 172800
+act clean
+act meal
+jump 604800
+jump 12000000
+sample1 end

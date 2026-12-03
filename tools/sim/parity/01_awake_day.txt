@@ -1,0 +1,6 @@
+seed 1
+time 2027-03-01 07:00:00
+newpet dog
+tick 1
+sample 600
+run 54000

@@ -1,0 +1,49 @@
+bg #6FB6E8
+push
+xf 60 40 0.68 0.2
+rrect -45 -11.5 90 23 11.5 #FFF7E6 1
+pop
+push
+xf 160 40 0.8 0.5
+rrect -45 -11.5 90 23 11.5 #FFF7E6 1
+text f800_10 "Hello toast" -30 0.5 #5B3A1E l 1
+pop
+push
+xf 260 40 0.92 0.8
+rrect -45 -11.5 90 23 11.5 #FFF7E6 1
+text f800_10 "Hello toast" -30 0.5 #5B3A1E l 1
+pop
+rrect 15 80 90 23 11.5 #FFF7E6 1
+text f800_10 "Hello toast" 30 91.5 #5B3A1E l 1
+push
+xf 160 91.5 1.04 1.1
+rrect -45 -11.5 90 23 11.5 #FFF7E6 1
+text f800_10 "Hello toast" -30 0 #5B3A1E l 1
+pop
+push
+xf 80 140 0.4 0.4
+rrect -60 -13 120 26 13 #FF8A3D 1
+text f900_16 "Level up!" 0 0 #FFFFFF c 1
+pop
+push
+xf 200 140 0.75 0.75
+rrect -60 -13 120 26 13 #FF8A3D 1
+text f900_16 "Level up!" 0 0 #FFFFFF c 1
+pop
+text f900_16 "Level up!" 270 128 #5B3A1E c 1
+push
+xf 80 190 1.5 1.5
+text f900_12 "Pet name" 0 0 #FFFFFF c 1 #5B3A1E
+pop
+push
+xf 200 190 0.6 0.6
+text f900_24 "Scale 0.6" 0 0 #FFFFFF c 1 #5B3A1E
+pop
+push
+xf 270 205 1 1
+text f900_12 "Plain" 0 0 #FFFFFF c 1 #5B3A1E
+pop
+push
+xfrot 160 215 1 1 -0.2
+text f900_16 "ha ha" 0 0 #FFFFFF c 1 #5B3A1E
+pop

@@ -1,0 +1,33 @@
+bg #FFF2D8
+img heart 30 30 1
+imgrot heart 70 30 0.35 1 1
+imgrot heart 110 30 -0.6 1.5 1
+imgrot heart 150 30 2.4 0.7 0.6
+img star4 190 30 1
+imgrot star4 230 30 0.5 1 1
+imgrot star4 270 30 1.2 1.8 1
+imgrot note 30 80 0.2 1 1
+imgrot note 70 80 0.5 2 1
+imgrot coin 110 80 0.3 1 1
+img portrait_dog 160 80 1
+imgsc portrait_dog 220 80 220 80 0.55 0.55 1 1
+imgsc portrait_dog 270 80 270 80 0.85 0.85 1 1
+imgsc portrait_dog 160 150 160 150 0.55 0.55 1 0
+imgsc portrait_dog 220 150 220 150 1.3 1.3 1 1
+duo duo_ring 30 140 #FF8A3D #FFF7E6 1
+duo duo_gear 70 140 #8E7CF0 #FFFFFF 1
+duorot duo_ring 110 140 0.5 1 #E8384F #FFF7E6 1
+duorot duo_gear 30 190 0.4 1.6 #2FB5A0 #FFF7E6 0.8
+push
+xf 80 190 0.5 0.5
+duo duo_ring 0 0 #FF8A3D #FFF7E6 1
+pop
+imgcolor paw_big 130 190 #8E7CF0 1
+push
+xfrot 190 190 1.6 1.6 0.4
+imgcolor paw_big 0 0 #3DB8F5 1
+pop
+push
+xf 250 190 0.6 0.6
+imgcolor paw_big 0 0 #5B3A1E 1
+pop

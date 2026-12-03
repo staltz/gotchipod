@@ -1,0 +1,90 @@
+art
+wait 600
+press center
+wait 800
+press center
+wait 5200
+press center
+wait 1500
+name -
+clock 12:00
+
+pet 0 2 0
+need 0 90
+need 1 90
+need 2 90
+need 3 90
+need 4 90
+wear out_sailor
+wear neck_scarf
+wear hat_beanie
+wear face_sun
+wait 2500
+shot n01_dog_adult_all.ppm
+wheel 3
+wait 100
+shot n02_dog_adult_stroke.ppm
+wheel 2
+wait 1200
+press play
+wait 280
+shot n03_dog_adult_boo.ppm
+wait 4500
+
+pet 1 0 0
+wear out_denim
+wear neck_bell
+wear hat_crown
+wear face_round
+wait 1500
+shot n04_bunny_baby_all.ppm
+
+pet 2 1 0
+wear out_sweater
+wear neck_bowtie
+wear hat_flower
+wear face_sun
+clock 22:30
+wait 1500
+shot n05_lion_young_night.ppm
+clock 12:00
+wait 600
+
+pet 3 2 0
+wear out_rain
+wear neck_bandana
+wear hat_straw
+wear face_round
+need 0 15
+wait 2500
+press center
+wait 700
+press center
+wait 700
+press center
+wait 1500
+shot n06_squirrel_adult_eat.ppm
+wait 5000
+
+press menu
+wait 800
+shot n10_menu.ppm
+press menu
+wait 500
+state
+art
+
+roomshot n20_wclothes_fallback.ppm wclothes
+pcamshot n21_close_fallback.ppm close wave_a
+roomshot n22_bed.ppm bed
+pcamshot n23_bed_fallback.ppm bed sleep
+roomshot n24_home.ppm home
+
+pet 0 2 0
+pastrip walk 0 0
+shot n11_petart_walk_empty.ppm
+pastrip run 0
+pastrip dance 1
+pastrip extras
+pastrip portrait
+shot n12_petart_portrait_bare.ppm

@@ -1,0 +1,59 @@
+#ifndef TAMA_THEME_GEN_H
+#define TAMA_THEME_GEN_H
+
+#define THEME_COUNT 5
+static const theme_t th_table[THEME_COUNT] = {
+    {
+        RGB(0xFFF7E6), RGB(0xE7CFA6), RGB(0x5B3A1E), RGB(0x7E654A),
+        RGB(0xFF8A3D), RGB(0xFFFFFF), RGB(0x2FB5A0), RGB(0xEBDCC0),
+        RGB(0xFFE9C4), RGB(0xFFDFAA), TP_DOTS, RGB(0x5B3A1E), 72,
+        RGB(0x80451F), RGB(0x185B50), RGB(0x9E5626),
+    },
+    {
+        RGB(0xF2FFFA), RGB(0xB4E4D3), RGB(0x1F5548), RGB(0x4A7A6E),
+        RGB(0x19B394), RGB(0xFFFFFF), RGB(0xFF8FA3), RGB(0xD2EFE5),
+        RGB(0xCBF3E6), RGB(0xB6EBDA), TP_STRIPES, RGB(0x1F5548), 72,
+        RGB(0x0D5A4A), RGB(0x804852), RGB(0x106F5C),
+    },
+    {
+        RGB(0xFFF5F8), RGB(0xF5C2D3), RGB(0x7A2E4C), RGB(0x926274),
+        RGB(0xFF5C93), RGB(0xFFFFFF), RGB(0x69B58C), RGB(0xFBDCE6),
+        RGB(0xFFDCE7), RGB(0xFFCADB), TP_PETALS, RGB(0x7A2E4C), 67,
+        RGB(0x802E4A), RGB(0x355B46), RGB(0x9E395B),
+    },
+    {
+        RGB(0x2B2E4E), RGB(0x51558A), RGB(0xF5F2FF), RGB(0xA9A8D6),
+        RGB(0xFFC857), RGB(0x3A2A00), RGB(0x7FD8FF), RGB(0x3E426C),
+        RGB(0x23264A), RGB(0x2C3058), TP_STARS, RGB(0x08081A), 115,
+        RGB(0x80642C), RGB(0x406C80), RGB(0xFFC857),
+    },
+    {
+        RGB(0xFFFFFF), RGB(0xD5CCFF), RGB(0x3D2C8D), RGB(0x686095),
+        RGB(0x7B5CFF), RGB(0xFFFFFF), RGB(0xFF7AC6), RGB(0xE7E2FF),
+        RGB(0xE6DFFF), RGB(0xD8CEFF), TP_CHECKS, RGB(0x3D2C8D), 67,
+        RGB(0x3E2E80), RGB(0x803D63), RGB(0x4C399E),
+    },
+};
+
+#define INK_ON_COUNT 15
+static const struct { u16 bg, ink, outline, has_outline; } ink_on_tab[INK_ON_COUNT] = {
+    { RGB(0xFF8A3D), RGB(0xFFFFFF), RGB(0x80451F), 1 },
+    { RGB(0x2FB5A0), RGB(0xFFFFFF), RGB(0x185B50), 1 },
+    { RGB(0x19B394), RGB(0xFFFFFF), RGB(0x0D5A4A), 1 },
+    { RGB(0xFF8FA3), RGB(0x47282E), 0, 0 },
+    { RGB(0xFF5C93), RGB(0xFFFFFF), RGB(0x802E4A), 1 },
+    { RGB(0x69B58C), RGB(0xFFFFFF), RGB(0x355B46), 1 },
+    { RGB(0xFFC857), RGB(0x473818), 0, 0 },
+    { RGB(0x7FD8FF), RGB(0x243C47), 0, 0 },
+    { RGB(0x7B5CFF), RGB(0xFFFFFF), RGB(0x3E2E80), 1 },
+    { RGB(0xFF7AC6), RGB(0xFFFFFF), RGB(0x803D63), 1 },
+    { RGB(0x4CC97B), RGB(0x153822), 0, 0 },
+    { RGB(0x2FAE5F), RGB(0xFFFFFF), RGB(0x185730), 1 },
+    { RGB(0xE0566B), RGB(0xFFFFFF), RGB(0x702B36), 1 },
+    { RGB(0xF2667A), RGB(0xFFFFFF), RGB(0x79333D), 1 },
+    { RGB(0xFF6B9A), RGB(0xFFFFFF), RGB(0x80364D), 1 },
+};
+
+static const char *const th_names[THEME_COUNT] = { "mochi", "mint", "sakura", "night", "candy" };
+
+#endif

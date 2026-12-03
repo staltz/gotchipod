@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GotchiPod prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+<style>
+  :root {
+    --u: 8px;
+    --ink: #4a3526;
+    --soft: #9b8573;
+    --card: #fffaf1;
+    --line: #ead9c0;
+    --accent: #ff8a3d;
+    font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 700px at 38% 42%, #fffdf7 0%, #f6efe2 55%, #eadfcc 100%);
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(140,105,60,.10) 1.2px, transparent 1.3px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(900px 700px at 38% 45%, transparent 30%, #000 100%);
+  }
+
+  #stage { display: grid; place-items: center; position: relative; min-width: 0; }
+  #ipod {
+    --body: linear-gradient(160deg, #eef0f2 0%, #d9dde1 38%, #c9ced3 72%, #dfe3e6 100%);
+    --wheel: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1f1ef 60%, #e2e2df 100%);
+    --wheel-ink: #a9adb1;
+    --btn: linear-gradient(160deg, #eceef0, #cfd4d9);
+    position: relative;
+    width: calc(52.3 * var(--u));
+    height: calc(69.8 * var(--u));
+    border-radius: calc(4.4 * var(--u));
+    background: var(--body);
+    box-shadow:
+      inset 0 0 0 calc(.12 * var(--u)) rgba(255,255,255,.75),
+      inset 0 calc(.5 * var(--u)) calc(1.2 * var(--u)) rgba(255,255,255,.55),
+      inset 0 calc(-.6 * var(--u)) calc(1.4 * var(--u)) rgba(0,0,0,.12),
+      0 0 0 calc(.28 * var(--u)) #f4f5f6,
+      0 0 0 calc(.42 * var(--u)) #aeb3b8,
+      0 calc(2.2 * var(--u)) calc(3.2 * var(--u)) rgba(70,45,20,.22),
+      0 calc(7 * var(--u)) calc(12 * var(--u)) rgba(70,45,20,.20);
+  }
+  #ipod::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,.025) 1px 2px);
+    mix-blend-mode: overlay;
+  }
+  #ipod.c-blue  { --body: linear-gradient(160deg, #b9dcf0 0%, #8fc3e2 40%, #79b3d6 75%, #a3d0ea 100%); --btn: linear-gradient(160deg, #b5d9ee, #7fb8da); }
+  #ipod.c-green { --body: linear-gradient(160deg, #d9efc4 0%, #bfe0a2 40%, #a9d189 75%, #cbe8b2 100%); --btn: linear-gradient(160deg, #d2ebbc, #abd28b); }
+  #ipod.c-pink  { --body: linear-gradient(160deg, #fbd0e2 0%, #f4a9c8 40%, #ec92b8 75%, #f8bdd5 100%); --btn: linear-gradient(160deg, #f9c9dd, #ee98bc); }
+  #ipod.c-red   { --body: linear-gradient(160deg, #e2495a 0%, #c81e38 40%, #b3142e 75%, #d93249 100%); --btn: linear-gradient(160deg, #de4254, #b8172f); }
+  #ipod.c-black { --body: linear-gradient(160deg, #4a4c50 0%, #2f3134 40%, #232527 75%, #3a3c40 100%); --btn: linear-gradient(160deg, #46484c, #26282a);
+                  --wheel: radial-gradient(circle at 50% 35%, #3a3b3e 0%, #232427 60%, #17181a 100%); --wheel-ink: #8d9196; }
+
+  #screen {
+    position: absolute;
+    left: calc(5.85 * var(--u)); top: calc(5.6 * var(--u));
+    width: calc(40.6 * var(--u)); height: calc(30.45 * var(--u));
+    background: #050506;
+    border-radius: calc(.7 * var(--u));
+    box-shadow:
+      0 0 0 calc(.75 * var(--u)) #0b0b0d,
+      0 0 0 calc(.9 * var(--u)) rgba(255,255,255,.35),
+      inset 0 0 calc(1 * var(--u)) rgba(0,0,0,.6);
+    overflow: hidden;
+  }
+  #screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #screen.device canvas { image-rendering: pixelated; }
+  #screen .glare {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(118deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 28%, transparent 29%, transparent 100%);
+  }
+
+  #wheel {
+    position: absolute;
+    left: calc(12.15 * var(--u)); top: calc(38.2 * var(--u));
+    width: calc(28 * var(--u)); height: calc(28 * var(--u));
+    border-radius: 50%;
+    background: var(--wheel);
+    box-shadow:
+      inset 0 calc(.25 * var(--u)) calc(.5 * var(--u)) rgba(255,255,255,.9),
+      inset 0 calc(-.35 * var(--u)) calc(.8 * var(--u)) rgba(0,0,0,.10),
+      0 0 0 calc(.1 * var(--u)) rgba(0,0,0,.14),
+      0 calc(.15 * var(--u)) calc(.3 * var(--u)) rgba(255,255,255,.5);
+    cursor: grab;
+    touch-action: none;
+    transition: transform .08s ease-out;
+  }
+  #wheel.drag { cursor: grabbing; }
+  #wheel .lbl {
+    position: absolute; color: var(--wheel-ink); pointer-events: none;
+    font: 800 calc(1.85 * var(--u))/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .06em;
+    display: grid; place-items: center;
+  }
+  #wheel .lbl svg { width: calc(3 * var(--u)); height: calc(2 * var(--u)); fill: var(--wheel-ink); }
+  #wheel .l-menu { left: 0; right: 0; top: calc(2.3 * var(--u)); }
+  #wheel .l-play { left: 0; right: 0; bottom: calc(2.2 * var(--u)); }
+  #wheel .l-prev { left: calc(1.9 * var(--u)); top: 0; bottom: 0; }
+  #wheel .l-next { right: calc(1.9 * var(--u)); top: 0; bottom: 0; }
+  #center {
+    position: absolute; left: 50%; top: 50%;
+    width: calc(10.6 * var(--u)); height: calc(10.6 * var(--u));
+    margin: calc(-5.3 * var(--u)) 0 0 calc(-5.3 * var(--u));
+    border-radius: 50%;
+    background: var(--btn);
+    box-shadow:
+      inset 0 calc(.2 * var(--u)) calc(.4 * var(--u)) rgba(255,255,255,.7),
+      inset 0 calc(-.3 * var(--u)) calc(.6 * var(--u)) rgba(0,0,0,.14),
+      0 0 0 calc(.12 * var(--u)) rgba(0,0,0,.16);
+    cursor: pointer;
+    transition: transform .06s, filter .06s;
+  }
+  #center.down { transform: scale(.965); filter: brightness(.94); }
+
+  .caption {
+    position: absolute; left: 0; right: 0; bottom: 14px; text-align: center;
+    font-size: 12px; font-weight: 700; color: var(--soft); letter-spacing: .04em;
+  }
+  .caption b { color: var(--ink); font-weight: 800; }
+
+  #panel {
+    background: rgba(255,250,241,.86);
+    backdrop-filter: blur(8px);
+    border-left: 1.5px solid var(--line);
+    padding: 18px 18px 24px;
+    overflow-y: auto;
+    position: relative; z-index: 1;
+    font-size: 12px; font-weight: 700;
+  }
+  #panel h1 { font-size: 16px; font-weight: 900; margin: 0 0 2px; letter-spacing: .01em; }
+  #panel .sub { color: var(--soft); margin: 0 0 14px; font-weight: 700; }
+  #panel h2 {
+    font-size: 10px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--soft);
+    margin: 16px 0 7px; display: flex; align-items: center; gap: 8px;
+  }
+  #panel h2::after { content: ""; flex: 1; height: 1.5px; background: var(--line); border-radius: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  button, select {
+    font: inherit; color: var(--ink); cursor: pointer;
+    background: #fff; border: 1.5px solid var(--line); border-bottom-width: 3px;
+    border-radius: 10px; padding: 5px 10px 4px;
+    transition: transform .05s, background .1s;
+  }
+  button:hover { background: #fff5e3; }
+  button:active { transform: translateY(1.5px); border-bottom-width: 1.5px; margin-bottom: 1.5px; }
+  button.on { background: var(--accent); border-color: #e56f20; color: #fff; }
+  button.danger { color: #c0392b; }
+  select { padding-right: 6px; }
+  .dots { display: flex; gap: 8px; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--line); padding: 0; }
+  .dot.on { box-shadow: 0 0 0 2.5px var(--accent); background-clip: padding-box; }
+  #clockLine { font-size: 13px; font-weight: 900; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+  #clockLine span { color: var(--soft); font-weight: 700; font-size: 11px; }
+  .meters { display: grid; grid-template-columns: 74px 1fr 26px; gap: 4px 8px; align-items: center; margin-bottom: 8px; }
+  .meters .bar { height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .meters .bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+  .meters .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--soft); }
+  kbd {
+    display: inline-block; min-width: 20px; text-align: center; font: 800 10px/1 ui-monospace, Menlo, monospace;
+    background: #fff; border: 1.5px solid var(--line); border-bottom-width: 2.5px; border-radius: 6px; padding: 3px 5px;
+  }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; align-items: center; color: var(--soft); }
+  .keys b { color: var(--ink); }
+  @media (max-width: 760px) {
+    body { grid-template-columns: 1fr; grid-template-rows: 100svh auto; overflow: auto; }
+    #panel { border-left: 0; border-top: 1.5px solid var(--line); }
+  }
+  body.only-screen { display: block; background: #000; }
+  body.only-screen::before, body.only-screen #stage, body.only-screen #panel { display: none; }
+  body.only-screen #screen {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(100vw, 133.333vh); height: min(75vw, 100vh); border-radius: 0; box-shadow: none;
+  }
+  body.only-screen #screen .glare { display: none; }
+  #err { position: fixed; left: 12px; top: 12px; right: 320px; z-index: 9; color: #b00020; font: 12px ui-monospace, monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+  <main id="stage">
+    <div id="ipod" class="c-silver">
+      <div id="screen">
+        <canvas id="gl"></canvas>
+        <canvas id="ui"></canvas>
+        <div class="glare"></div>
+      </div>
+      <div id="wheel">
+        <div class="lbl l-menu">MENU</div>
+        <div class="lbl l-prev"><svg viewBox="0 0 30 20"><rect x="3" y="3" width="3" height="14" rx="1"/><path d="M17 3v14L7 10zM28 3v14L18 10z"/></svg></div>
+        <div class="lbl l-next"><svg viewBox="0 0 30 20"><rect x="24" y="3" width="3" height="14" rx="1"/><path d="M13 3v14l10-7zM2 3v14l10-7z"/></svg></div>
+        <div class="lbl l-play"><svg viewBox="0 0 30 20"><path d="M4 3v14l11-7z"/><rect x="18" y="3" width="3.6" height="14" rx="1"/><rect x="24" y="3" width="3.6" height="14" rx="1"/></svg></div>
+        <div id="center"></div>
+      </div>
+    </div>
+    <div class="caption"><b>GotchiPod</b> prototype · iPod nano (3rd generation) · 320×240</div>
+  </main>
+
+  <aside id="panel">
+    <h1>Prototype controls</h1>
+    <p class="sub">Not part of the iPod. For testing only.</p>
+
+    <h2>Controls</h2>
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd></span><span><b>Turn the wheel</b> (or drag it, or scroll)</span>
+      <span><kbd>Enter</kbd></span><span><b>Centre button</b></span>
+      <span><kbd>M</kbd> <kbd>Esc</kbd></span><span><b>Menu</b></span>
+      <span><kbd>,</kbd> <kbd>.</kbd></span><span><b>Previous / Next</b></span>
+      <span><kbd>P</kbd></span><span><b>Play/Pause</b></span>
+    </div>
+
+    <h2>Shell</h2>
+    <div class="dots" id="shells"></div>
+
+    <h2>Display</h2>
+    <div class="row" id="display">
+      <button data-mode="hd" class="on">HD preview</button>
+      <button data-mode="device">True 320×240</button>
+    </div>
+
+    <h2>Game clock</h2>
+    <div id="clockLine">--:-- <span></span></div>
+    <div class="row" id="speeds">
+      <button data-w="1" class="on">×1</button>
+      <button data-w="60">×60</button>
+      <button data-w="600">×600</button>
+      <button data-w="3600">×3600</button>
+    </div>
+    <div class="row" style="margin-top:6px" id="skips">
+      <button data-h="1">+1 h</button>
+      <button data-h="6">+6 h</button>
+      <button data-h="24">+1 day</button>
+      <button data-to="20.9">→ 20:55</button>
+      <button data-to="6.95">→ 06:57</button>
+    </div>
+
+    <h2>Battery</h2>
+    <div class="row" id="battery">
+      <button data-b="auto" class="on">This computer</button>
+      <button data-b="85">85%</button>
+      <button data-b="30">30%</button>
+      <button data-b="8">8%</button>
+      <button data-b="45c">Charging</button>
+    </div>
+
+    <h2>Pet</h2>
+    <div class="meters" id="meters"></div>
+    <div class="row">
+      <button id="fill">Fill needs</button>
+      <button id="drain">Drain needs</button>
+      <button id="sick">Make sick</button>
+      <button id="coins">+500 coins</button>
+      <button id="grow">Next stage</button>
+      <button id="finish">End of life</button>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <select id="species"></select>
+      <select id="stageSel">
+        <option value="0">Baby</option><option value="1">Youngster</option><option value="2">Adult</option>
+      </select>
+    </div>
+
+    <h2>Save</h2>
+    <div class="row">
+      <button id="reset" class="danger">Erase everything</button>
+    </div>
+  </aside>
+  <div id="err"></div>
+  <script>
+    window.addEventListener('error', (e) => { document.getElementById('err').textContent += (e.message || e) + '\n'; });
+    window.addEventListener('unhandledrejection', (e) => { document.getElementById('err').textContent += (e.reason && e.reason.stack || e.reason) + '\n'; });
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

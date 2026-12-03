@@ -1,0 +1,98 @@
+wander off
+wait 600
+press center
+wait 800
+press center
+wait 5200
+press center
+wait 1500
+name -
+clock 12:00
+
+pet 0 2 0
+roomshot vw01_home.ppm home
+roomshot vw02_bed.ppm bed
+roomshot vw03_side.ppm side 80
+roomshot vw04_wroom.ppm wroom
+roomshot vw05_wclothes.ppm wclothes
+roomshot vw06_wacc.ppm wacc
+roomshot vw07_whud.ppm whud
+roomshot vw08_sroom.ppm sroom
+roomshot vw09_sclothes.ppm sclothes
+roomshot vw10_sacc.ppm sacc
+roomshot vw11_shud.ppm shud
+roomshot vw12_wplant.ppm wplant
+roomshot vw13_wwall.ppm wwall
+roomshot vw14_wfurn.ppm wfurn
+roomshot vw15_splant.ppm splant
+roomshot vw16_swall.ppm swall
+roomshot vw17_sfurn.ppm sfurn
+roomshot vw18_intro.ppm intro
+roomshot vw19_close.ppm close
+roomshot vw20_name.ppm name
+
+clock 18:20
+roomshot vw21_wclothes_twi.ppm wclothes
+roomshot vw22_sroom_twi.ppm sroom
+roomshot vw23_intro_twi.ppm intro
+clock 21:30
+roomshot vw24_wacc_eve.ppm wacc
+roomshot vw25_close_eve.ppm close
+roomshot vw26_sclothes_eve.ppm sclothes
+clock 03:00
+roomshot vw27_wclothes_night.ppm wclothes
+roomshot vw28_name_night.ppm name
+clock 12:00
+pet 0 0 0
+roomshot vw29_wclothes_baby.ppm wclothes
+roomshot vw30_close_baby.ppm close
+pet 0 1 0
+roomshot vw31_sacc_young.ppm sacc
+roomshot vw32_close_young.ppm close
+
+pet 1 0 1
+pcamshot pv01_intro_idle.ppm intro idle
+pcamshot pv02_intro_smile.ppm intro smile
+pcamshot pv03_intro_pop.ppm intro pop
+pcamshot pv04_intro_wave_a.ppm intro wave_a
+pcamshot pv05_intro_wave_b.ppm intro wave_b
+pcamshot pv06_name_smile.ppm name smile
+pcamshot pv07_name_idle.ppm name idle
+pcamshot pv08_close_wave_c.ppm close wave_c
+clock 19:00
+pcamshot pv09_intro_dusk.ppm intro idle
+clock 12:00
+pet 4 2 0
+wear out_sailor
+wear hat_crown
+wear neck_bell
+pcamshot pv10_close_wave_dressed.ppm close wave_a
+pcamshot pv11_wclothes_dressed.ppm wclothes happy
+pcamshot pv12_sacc_dressed.ppm sacc smile
+wear face_sun
+pcamshot pv13_sclothes_sun.ppm sclothes idle
+
+equip wall none
+pet 5 1 0
+wear out_denim
+wear hat_beanie
+pcamshot pv14_sclothes_llama_young.ppm sclothes blink
+pet 2 0 0
+pcamshot pv15_wacc_lion_baby.ppm wacc smile_blink
+pet 3 2 0
+pcamshot pv16_wclothes_bear_adult.ppm wclothes happy
+
+pet 0 2 0
+wear out_sweater
+wear hat_party
+asleep 1
+clock 23:00
+pcamshot pv17_bed_sleep_dog.ppm bed sleep
+pcamshot pv18_bed_stir_dog.ppm bed stir
+sick
+pcamshot pv19_bed_sick_sleep.ppm bed sick_sleep
+pcamshot pv20_bed_sick_stir.ppm bed sick_stir
+pet 1 0 2
+pcamshot pv21_bed_baby_bunny.ppm bed sleep
+pet 4 1 0
+pcamshot pv22_bed_young_tiger.ppm bed sleep

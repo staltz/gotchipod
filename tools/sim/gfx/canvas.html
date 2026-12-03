@@ -1,0 +1,146 @@
+<!doctype html>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+<body style="margin:0;background:#333">
+<canvas id="c" width="320" height="240"></canvas>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d', { willReadFrequently: true });
+const TAU = Math.PI * 2;
+
+function col(hex) {
+  const v = parseInt(hex.slice(1), 16), r = (v >> 19) & 31, g = (v >> 10) & 63, b = (v >> 3) & 31;
+  const R = Math.floor(r * 255 / 31), G = Math.floor(g * 255 / 63), B = Math.floor(b * 255 / 31);
+  return `rgb(${R},${G},${B})`;
+}
+const rgbOf = (hex) => { const m = col(hex).match(/\d+/g).map(Number); return m; };
+const q = (rad) => Math.round(rad * 1024 / TAU) * TAU / 1024;
+const q12 = (s) => Math.round(s * 4096) / 4096;
+const q4 = (v) => Math.round(v * 16) / 16;
+
+function tokenize(line) {
+  const out = []; const re = /"([^"]*)"|(\S+)/g; let m;
+  while ((m = re.exec(line))) out.push(m[1] !== undefined ? m[1] : m[2]);
+  return out;
+}
+
+const imgCache = new Map();
+function imageCanvas(name, images, mode, A, B, tint) {
+  const key = [name, mode, A, B, tint].join('|');
+  if (imgCache.has(key)) return imgCache.get(key);
+  const im = images[name];
+  const c = document.createElement('canvas'); c.width = im.w; c.height = im.h;
+  const g = c.getContext('2d'); const id = g.createImageData(im.w, im.h);
+  const n = im.w * im.h;
+  const ca = A ? rgbOf(A) : null, cb = B ? rgbOf(B) : null;
+  for (let i = 0; i < n; i++) {
+    let r, gg, b, a;
+    if (im.type === 1) { r = im.rgba[i * 4]; gg = im.rgba[i * 4 + 1]; b = im.rgba[i * 4 + 2]; a = im.rgba[i * 4 + 3]; }
+    else if (im.type === 4) { const t = im.mix[i] / 255; a = im.alpha[i]; r = cb[0] + (ca[0] - cb[0]) * t; gg = cb[1] + (ca[1] - cb[1]) * t; b = cb[2] + (ca[2] - cb[2]) * t; }
+    else { a = im.alpha[i]; r = gg = b = 0; }
+    if (mode === 'solid') { r = ca[0]; gg = ca[1]; b = ca[2]; }
+    id.data[i * 4] = r; id.data[i * 4 + 1] = gg; id.data[i * 4 + 2] = b; id.data[i * 4 + 3] = a;
+  }
+  g.putImageData(id, 0, 0);
+  imgCache.set(key, c);
+  return c;
+}
+
+window.replay = async function (scene, images) {
+  await document.fonts.load('900 16px "M PLUS Rounded 1c"'); await document.fonts.load('800 10px "M PLUS Rounded 1c"');
+  await document.fonts.load('900 8px "M PLUS Rounded 1c"'); await document.fonts.load('700 10px "M PLUS Rounded 1c"');
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  for (const img of Object.values(images)) { img.rgba = img.rgba && Uint8Array.from(img.rgba); }
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); };
+  for (const raw of scene.split('\n')) {
+    const t = tokenize(raw); if (!t.length || t[0][0] === '#') continue;
+    const F = (i) => parseFloat(t[i]);
+    switch (t[0]) {
+      case 'bg': ctx.fillStyle = col(t[1]); ctx.fillRect(0, 0, 320, 240); break;
+      case 'push': ctx.save(); break;
+      case 'pop': ctx.restore(); break;
+      case 'xlate': ctx.translate(q4(F(1)), q4(F(2))); break;
+      case 'scale': ctx.scale(q12(F(1)), q12(F(2))); break;
+      case 'rot': ctx.rotate(q(F(1))); break;
+      case 'xf': ctx.translate(q4(F(1)), q4(F(2))); ctx.scale(q12(F(3)), q12(F(4))); break;
+      case 'xfrot': ctx.translate(q4(F(1)), q4(F(2))); ctx.rotate(q(F(5))); ctx.scale(q12(F(3)), q12(F(4))); break;
+      case 'fill': ctx.globalAlpha = F(6); ctx.fillStyle = col(t[5]); ctx.fillRect(F(1), F(2), F(3), F(4)); ctx.globalAlpha = 1; break;
+      case 'rrect': ctx.globalAlpha = F(7); ctx.fillStyle = col(t[6]); rr(q4(F(1)), q4(F(2)), q4(F(3)), q4(F(4)), q4(F(5))); ctx.fill(); ctx.globalAlpha = 1; break;
+      case 'circle': ctx.globalAlpha = F(5); ctx.fillStyle = col(t[4]); ctx.beginPath(); ctx.arc(q4(F(1)), q4(F(2)), q4(F(3)), 0, TAU); ctx.fill(); ctx.globalAlpha = 1; break;
+      case 'ring': ctx.globalAlpha = F(6); ctx.strokeStyle = col(t[5]); ctx.lineWidth = q4(F(4)); ctx.beginPath(); ctx.arc(q4(F(1)), q4(F(2)), q4(F(3)), 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; break;
+      case 'ellipse': ctx.globalAlpha = F(7); ctx.fillStyle = col(t[6]); ctx.beginPath(); ctx.ellipse(q4(F(1)), q4(F(2)), q4(F(3)), q4(F(4)), q(F(5)), 0, TAU); ctx.fill(); ctx.globalAlpha = 1; break;
+      case 'tri': ctx.globalAlpha = F(8); ctx.fillStyle = col(t[7]); ctx.beginPath(); ctx.moveTo(q4(F(1)), q4(F(2))); ctx.lineTo(q4(F(3)), q4(F(4))); ctx.lineTo(q4(F(5)), q4(F(6))); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; break;
+      case 'line': ctx.globalAlpha = F(7); ctx.strokeStyle = col(t[6]); ctx.lineWidth = q4(F(5)); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(q4(F(1)), q4(F(2))); ctx.lineTo(q4(F(3)), q4(F(4))); ctx.stroke(); ctx.globalAlpha = 1; break;
+      case 'poly': {
+        const n = parseInt(t[4]);
+        ctx.globalAlpha = F(3); ctx.strokeStyle = col(t[2]); ctx.lineWidth = q4(F(1)); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); for (let i = 0; i < n; i++) { const x = q4(F(5 + i * 2)), y = q4(F(6 + i * 2)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.stroke(); ctx.globalAlpha = 1; break;
+      }
+      case 'arc': ctx.globalAlpha = F(8); ctx.strokeStyle = col(t[7]); ctx.lineWidth = q4(F(6)); ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(q4(F(1)), q4(F(2)), q4(F(3)), q(F(4)), q(F(5))); ctx.stroke(); ctx.globalAlpha = 1; break;
+      case 'text': {
+        const sz = { f900_8: [900, 8], f900_12: [900, 12], f900_16: [900, 16], f900_24: [900, 24], f800_10: [800, 10], f700_10: [700, 10] }[t[1]];
+        ctx.font = `${sz[0]} ${sz[1]}px "M PLUS Rounded 1c"`; ctx.textBaseline = 'middle';
+        ctx.textAlign = t[6] === 'c' ? 'center' : t[6] === 'r' ? 'right' : 'left';
+        ctx.globalAlpha = F(7);
+        if (t.length > 8) { ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = col(t[8]); ctx.strokeText(t[2], F(3), F(4)); }
+        ctx.fillStyle = col(t[5]); ctx.fillText(t[2], F(3), F(4)); ctx.globalAlpha = 1; break;
+      }
+      case 'img': { const im = images[t[1]]; ctx.globalAlpha = F(4); ctx.drawImage(imageCanvas(t[1], images, 'rgba'), F(2) + im.x, F(3) + im.y); ctx.globalAlpha = 1; break; }
+      case 'imgsc': {
+        const im = images[t[1]]; ctx.save(); ctx.globalAlpha = F(8);
+        ctx.translate(F(4), F(5)); ctx.scale(Math.round(F(6) * 256) / 256, Math.round(F(7) * 256) / 256); ctx.translate(-F(4), -F(5));
+        ctx.drawImage(imageCanvas(t[1], images, 'rgba'), F(2) + im.x, F(3) + im.y); ctx.restore(); break;
+      }
+      case 'imgrot': {
+        const im = images[t[1]]; ctx.save(); ctx.globalAlpha = F(6);
+        ctx.translate(q4(F(2)), q4(F(3))); ctx.rotate(q(F(4))); ctx.scale(q12(F(5)), q12(F(5)));
+        ctx.drawImage(imageCanvas(t[1], images, 'rgba'), im.x, im.y); ctx.restore(); break;
+      }
+      case 'imgcolor': { const im = images[t[1]]; ctx.globalAlpha = F(5); ctx.drawImage(imageCanvas(t[1], images, 'solid', t[4]), F(2) + im.x, F(3) + im.y); ctx.globalAlpha = 1; break; }
+      case 'duo': { const im = images[t[1]]; ctx.globalAlpha = F(6); ctx.drawImage(imageCanvas(t[1], images, 'duo', t[4], t[5]), F(2) + im.x, F(3) + im.y); ctx.globalAlpha = 1; break; }
+      case 'duorot': {
+        const im = images[t[1]]; ctx.save(); ctx.globalAlpha = F(8);
+        ctx.translate(q4(F(2)), q4(F(3))); ctx.rotate(q(F(4))); ctx.scale(q12(F(5)), q12(F(5)));
+        ctx.drawImage(imageCanvas(t[1], images, 'duo', t[6], t[7]), im.x, im.y); ctx.restore(); break;
+      }
+      case 'pattern': {
+        const o = F(2); ctx.save(); ctx.globalAlpha = F(6);
+        ctx.fillStyle = col(t[4]); ctx.fillRect(0, 0, 320, 240); ctx.fillStyle = col(t[5]);
+        if (t[1] === 'tile_dots') {
+          for (let y = -28, r = 0; y < 240 + 28; y += 14, r++) for (let x = -28 + (r % 2) * 14; x < 320 + 28; x += 28) { ctx.beginPath(); ctx.arc(x + o, y + o * 0.5, 4.5, 0, TAU); ctx.fill(); }
+        } else {
+          for (let y = -28; y < 240 + 28; y += 28) for (let x = -28; x < 320 + 28; x += 28) if (((x + y) / 28) % 2 === 0) ctx.fillRect(x + o, y + o, 28, 28);
+        }
+        ctx.restore(); break;
+      }
+      case 'grad': {
+        const g = ctx.createLinearGradient(0, F(2), 0, F(2) + F(4)); g.addColorStop(0, col(t[5])); g.addColorStop(1, col(t[6]));
+        ctx.globalAlpha = F(7); ctx.fillStyle = g; ctx.fillRect(F(1), F(2), F(3), F(4)); ctx.globalAlpha = 1; break;
+      }
+      case 'letterbox': ctx.globalAlpha = F(3); ctx.fillStyle = col(t[2]); ctx.fillRect(0, 0, 320, F(1)); ctx.fillRect(0, 240 - F(1), 320, F(1)); ctx.globalAlpha = 1; break;
+      case 'clip': ctx.save(); ctx.beginPath(); ctx.rect(F(1), F(2), F(3), F(4)); ctx.clip(); break;
+      case 'noclip': ctx.restore(); break;
+      case 'alpha': break;
+    }
+  }
+  return cv.toDataURL('image/png');
+};
+
+window.diff = function (sim) {
+  const a = ctx.getImageData(0, 0, 320, 240).data;
+  const out = ctx.createImageData(320, 240);
+  let sum = 0, big = 0, mx = 0;
+  const dc = document.createElement('canvas'); dc.width = 320; dc.height = 240;
+  const sc = document.createElement('canvas'); sc.width = 320; sc.height = 240;
+  const simd = sc.getContext('2d').createImageData(320, 240);
+  for (let i = 0; i < 320 * 240; i++) {
+    const d = Math.max(Math.abs(a[i * 4] - sim[i * 3]), Math.abs(a[i * 4 + 1] - sim[i * 3 + 1]), Math.abs(a[i * 4 + 2] - sim[i * 3 + 2]));
+    sum += d; if (d > 40) big++; if (d > mx) mx = d;
+    out.data[i * 4] = Math.min(255, d * 4); out.data[i * 4 + 1] = Math.min(255, d * 4); out.data[i * 4 + 2] = Math.min(255, d * 4); out.data[i * 4 + 3] = 255;
+    simd.data[i * 4] = sim[i * 3]; simd.data[i * 4 + 1] = sim[i * 3 + 1]; simd.data[i * 4 + 2] = sim[i * 3 + 2]; simd.data[i * 4 + 3] = 255;
+  }
+  dc.getContext('2d').putImageData(out, 0, 0); sc.getContext('2d').putImageData(simd, 0, 0);
+  return { mean: sum / (320 * 240), big, max: mx, diffPng: dc.toDataURL('image/png'), simPng: sc.toDataURL('image/png') };
+};
+</script>

@@ -1,0 +1,14 @@
+seed 13
+time 2027-03-01 07:00:00
+newpet squirrel
+tick 5
+sample 600
+run 54000
+tick 60
+run 43200
+tick 300
+run 86400
+tick 200
+run 43200
+tick 3
+run 6000

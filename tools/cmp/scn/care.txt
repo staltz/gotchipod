@@ -1,0 +1,41 @@
+species 4
+stage 0
+age 1
+need 3 20
+need 2 20
+go
+wait 300
+shot baby
+press center
+wait 600
+wheel 3
+wait 300
+shot ring_clean
+press center
+wait 700
+shot clean_card
+press center
+wait 1500
+shot cleaning
+wait 3000
+shot cleaned
+wait 2000
+press center
+wait 600
+wheel -1
+wait 300
+press center
+wait 700
+shot sleep_card
+press center
+wait 2500
+shot sleeping
+press center
+wait 3000
+shot woke
+wait 3000
+press play
+wait 600
+shot boo1
+wait 1500
+shot boo2

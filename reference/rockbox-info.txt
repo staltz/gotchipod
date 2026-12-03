@@ -1,0 +1,16 @@
+Target: ipodnano3g
+Target id: 117
+Target define: -DIPOD_NANO3G
+Memory: 32
+CPU: arm
+Manufacturer: s5l8702
+Version: 4b1a197304-261019
+Binary: bootloader-ipodnano3g.ipod
+Binary size: 108328
+Voice format: 
+Actual size: 108320
+RAM usage: 143719360
+gcc: arm-elf-eabi-gcc (GCC) 9.5.0
+ld: GNU ld (GNU Binutils) 2.38
+Host gcc: Apple clang version 21.0.0 (clang-2100.3.34.2)
+Host system: Darwin

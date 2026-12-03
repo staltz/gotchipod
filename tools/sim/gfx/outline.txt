@@ -1,0 +1,19 @@
+bg #6FB6E8
+text f900_24 "Pet name" 20 30 #FFFFFF l 1 #5B3A1E
+text f900_16 "Level up! 123" 20 62 #FFFFFF l 1 #5B3A1E
+text f900_12 "Hunger and fun" 20 86 #FFFFFF l 1 #5B3A1E
+text f800_10 "small body text" 20 106 #FFFFFF l 1 #5B3A1E
+text f900_8 "tiny label 0123" 20 124 #FFFFFF l 1 #5B3A1E
+text f900_16 "Dark on light" 20 150 #3B2A4E l 1 #FFF2D8
+text f900_12 "half opaque outline" 160 124 #FFFFFF l 0.5 #5B3A1E
+rrect 10 160 300 70 12 #FF8A3D 1
+ellipse 90 195 40 25 0 #2FB5A0 1
+text f900_24 "WWW Qgjy" 160 195 #FFFFFF c 1 #5B3A1E
+push
+xf 80 215 0.7 0.7
+text f900_16 "scaled 0.7" 0 0 #FFFFFF c 1 #5B3A1E
+pop
+push
+xfrot 250 215 1 1 0.3
+text f900_12 "rotated" 0 0 #FFFFFF c 1 #5B3A1E
+pop

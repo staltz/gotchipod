@@ -1,0 +1,1200 @@
+wander off
+
+wait 250
+shot 00a_splash_logo.ppm
+wait 750
+shot 00b_splash_title.ppm
+wait 1500
+shot 00c_splash_out.ppm
+wait 500
+shot 00_arrive_start.ppm
+wait 700
+shot 00d_arrive_basket_hint.ppm
+press center
+wait 700
+shot 00e_arrive_shake.ppm
+wait 900
+shot 01_arrive_banner.ppm
+wait 400
+shot 01a_arrive_pop.ppm
+wait 1000
+shot 01b_arrive_close.ppm
+wait 1200
+shot 01c_arrive_wave.ppm
+wait 2000
+shot 01d_name_open.ppm
+wheel -1
+wait 300
+shot 01e_name_wheel_del.ppm
+wheel 2
+press center
+wheel 1
+press center
+wait 400
+shot 01f_name_letters.ppm
+wheel -3
+press menu
+wait 300
+shot 01g_name_delete.ppm
+wheel 20
+press center
+wait 200
+press menu
+wait 100
+press menu
+wait 100
+press menu
+wait 100
+press menu
+wait 300
+shot 01h_name_deny_empty.ppm
+wheel 3
+press center
+wheel 1
+press center
+wheel 5
+wait 300
+press center
+wait 300
+shot 01i_named_welcome.ppm
+name -
+wait 2500
+clock 12:00
+pet 0 2
+wait 1500
+shot 02_home_day.ppm
+clock 07:00
+wait 400
+shot 03_home_morning.ppm
+clock 18:30
+wait 400
+shot 04_home_dusk.ppm
+clock 20:00
+wait 400
+shot 05_home_evening.ppm
+clock 12:00
+wait 600
+
+wheel 3
+wait 100
+shot 06_stroke.ppm
+wheel 2
+wait 1200
+press play
+wait 350
+shot 07_boo_a.ppm
+wait 900
+shot 08_boo_b.ppm
+wait 3500
+shot 09_boo_c.ppm
+press play
+wait 1000
+press play
+press play
+press play
+press play
+wait 500
+shot 10_boo_huff.ppm
+wait 5000
+wait 66
+wait 400
+shot 11_home_after_boo.ppm
+
+need 0 15
+need 2 15
+need 3 10
+mess 2
+wait 1200
+shot 12_home_needy.ppm
+wait 2500
+shot 13_home_needy_b.ppm
+
+press center
+wait 150
+shot 14_ring_in.ppm
+wait 600
+shot 15_ring.ppm
+press center
+wait 150
+shot 16_feed_in.ppm
+wait 600
+shot 17_feed_cards.ppm
+wheel 1
+wait 300
+shot 18_feed_snack_sel.ppm
+wheel -1
+press center
+wait 1200
+shot 19_meal_a.ppm
+wait 1300
+shot 20_meal_b.ppm
+wait 1500
+shot 21_meal_c.ppm
+wait 1000
+shot 22_meal_yum.ppm
+wait 3500
+need 0 20
+press center
+wait 700
+press center
+wait 700
+wheel 1
+press center
+wait 2200
+shot 23_snack_a.ppm
+wait 2500
+shot 24_snack_b.ppm
+wait 3000
+shot 25_snack_done.ppm
+
+need 2 80
+press center
+wait 700
+wheel 1
+press center
+wait 700
+shot 26_play_cards.ppm
+press center
+wait 2500
+shot 27_catch_a.ppm
+wheel 6
+wait 900
+shot 28_catch_b.ppm
+wheel -9
+wait 2500
+shot 29_catch_c.ppm
+wheel 4
+wait 4000
+wheel -5
+shot 30_catch_d.ppm
+press menu
+wait 500
+shot 31_catch_quit.ppm
+press menu
+wait 500
+need 2 80
+press center
+wait 700
+wheel 1
+press center
+wait 700
+press center
+wait 1800
+wheel 7
+wait 8000
+wheel -12
+wait 8000
+wheel 9
+wait 8000
+shot 32_catch_late.ppm
+wait 6000
+shot 33_catch_finish.ppm
+wait 2200
+shot 34_catch_result.ppm
+press center
+wait 700
+shot 34b_catch_played.ppm
+wait 2500
+
+need 2 80
+press center
+wait 700
+wheel 1
+press center
+wait 700
+wheel 1
+press center
+wait 300
+shot 35_rhythm_count_a.ppm
+wait 1500
+shot 36_rhythm_count_b.ppm
+wait 2400
+shot 37_rhythm_play.ppm
+press center
+wait 150
+shot 38_rhythm_tap.ppm
+press menu
+wait 800
+shot 38b_rhythm_quit.ppm
+wait 1500
+
+press center
+wait 700
+wheel 2
+wait 200
+shot 39_ring_clean.ppm
+press center
+wait 1400
+shot 40_bath_a.ppm
+wait 1800
+shot 41_bath_b.ppm
+wait 1000
+shot 42_bath_clean.ppm
+wait 3500
+
+press center
+wait 700
+wheel 3
+press center
+wait 600
+shot 43_med_fine.ppm
+wait 2500
+sick
+wait 1500
+shot 44_home_sick.ppm
+press center
+wait 700
+wheel 3
+press center
+wait 900
+shot 45_med_a.ppm
+wait 1500
+shot 46_med_b.ppm
+wait 3500
+
+clock 19:30
+wait 800
+press center
+wait 700
+wheel 4
+wait 300
+shot 47_ring_bedtime.ppm
+press center
+wait 500
+shot 48_tobed_a.ppm
+wait 1000
+shot 49_tobed_b.ppm
+wait 3000
+shot 50_asleep.ppm
+press play
+wait 400
+shot 51_asleep_stir.ppm
+wait 2500
+wheel 8
+wait 600
+shot 52_asleep_stroke.ppm
+press center
+wait 700
+wheel 4
+press center
+wait 700
+shot 53_wake_a.ppm
+wait 1500
+shot 54_awake.ppm
+wait 3000
+
+clock 12:00
+press center
+wait 700
+wheel 5
+press center
+wait 150
+shot 55_status_in.ppm
+wait 800
+shot 56_status.ppm
+press menu
+wait 150
+shot 57_status_out.ppm
+wait 600
+press menu
+wait 150
+shot 58_menu_in.ppm
+wait 700
+shot 59_menu.ppm
+press center
+wait 700
+shot 60_tree_one.ppm
+press menu
+wait 600
+
+wheel 1
+press center
+wait 700
+shot 61_settings.ppm
+wheel 2
+press center
+wait 267
+wheel -2
+wait 300
+shot 62_settings_brightness.ppm
+press center
+wait 300
+wheel 6
+press center
+wait 300
+shot 63_settings_screen_off.ppm
+wheel -4
+press center
+wait 300
+shot 64_settings_lifespan.ppm
+wheel 2
+press center
+wait 600
+shot 65_clock_hours.ppm
+wheel 3
+press center
+wait 400
+wheel 20
+wait 300
+shot 66_clock_minutes.ppm
+press center
+wait 400
+shot 67_clock_set_toast.ppm
+wait 1500
+wheel 1
+press center
+wait 700
+shot 68_confirm_reset.ppm
+wheel -1
+wait 300
+shot 69_confirm_reset_erase.ppm
+press menu
+wait 500
+wheel 2
+press center
+wait 700
+shot 70_confirm_power.ppm
+press menu
+wait 467
+press menu
+wait 600
+press menu
+wait 600
+
+battery 12 0
+press menu
+wait 21000
+shot 72_battery_low.ppm
+battery 80 1
+press menu
+wait 21000
+shot 73_battery_charging.ppm
+hold on
+wait 500
+hold off
+wait 300
+shot 74_hold_released.ppm
+
+advance 1440
+wait 6000
+shot 75_payout_late.ppm
+press center
+wait 1500
+shot 76_after_payout.ppm
+need 0 95
+need 1 95
+need 2 95
+need 3 95
+need 4 95
+mess 0
+clock 20:50
+wait 1000
+shot 77_before_bed.ppm
+advance 20
+wait 4000
+shot 78_bedtime_asleep.ppm
+advance 600
+wait 4000
+shot 79_morning.ppm
+wait 3000
+shot 80_payout_a.ppm
+wait 1600
+shot 81_payout_b.ppm
+press center
+wait 400
+shot 82_payout_closed.ppm
+wait 2000
+pending
+wait 2500
+shot 83_payout_c.ppm
+wait 1800
+shot 84_payout_d.ppm
+press center
+wait 3000
+shot 85_home_after.ppm
+
+advance 129600
+wait 5000
+shot 86_retire_or_payout.ppm
+press center
+wait 900
+shot 86p_farewell_dialog.ppm
+place 1.0 0.6
+press center
+wait 500
+shot 86w_farewell_walk.ppm
+wait 1100
+shot 86a_farewell_wave.ppm
+wait 1800
+shot 86b_farewell_sparkle.ppm
+wait 1200
+shot 87_retire_next.ppm
+press center
+wait 1000
+shot 87a_next_basket.ppm
+press center
+wait 1800
+shot 87b_next_arrived.ppm
+wait 4800
+shot 87c_next_name.ppm
+press center
+wait 3000
+name -
+shot 88_new_pet.ppm
+wait 2500
+press menu
+wait 700
+press center
+wait 700
+shot 89_tree_two.ppm
+press menu
+wait 600
+press menu
+wait 600
+shot 90_after_tree.ppm
+
+pet 3 0
+clock 12:00
+advance 28800
+wait 2000
+shot 91_grow_a.ppm
+wait 1500
+press center
+wait 1300
+shot 92_grow_b.ppm
+wait 1500
+shot 93_grow_c.ppm
+wait 3000
+shot 94_grow_d.ppm
+wait 2000
+
+state
+advance 90
+state
+need 0 20
+need 2 10
+advance 240
+state
+need 0 90
+need 1 90
+need 2 90
+need 3 90
+need 4 90
+mess 0
+lang 1
+wait 1500
+press center
+wait 1500
+shot 98_fi_home.ppm
+press center
+wait 700
+shot 99_fi_ring.ppm
+press center
+wait 700
+shot 100_fi_feed.ppm
+press menu
+wait 500
+press menu
+wait 700
+shot 101_fi_menu.ppm
+press center
+wait 900
+shot 102_fi_tree.ppm
+press menu
+wait 500
+press menu
+wait 500
+press center
+wait 700
+press center
+wait 900
+shot 102b_fi_status.ppm
+press menu
+wait 500
+press menu
+wait 600
+wheel 2
+press center
+wait 900
+shot 103_fi_settings.ppm
+press menu
+wait 500
+press menu
+wait 500
+lang 0
+theme 3
+wait 400
+shot 104_night_home.ppm
+press center
+wait 700
+shot 105_night_ring.ppm
+press menu
+wait 500
+press menu
+wait 700
+shot 106_night_menu.ppm
+press center
+wait 900
+shot 107_night_tree.ppm
+press menu
+wait 500
+press menu
+wait 500
+press center
+wait 700
+press center
+wait 900
+shot 107b_night_status.ppm
+press menu
+wait 500
+press menu
+wait 600
+wheel 2
+press center
+wait 900
+shot 108_night_settings.ppm
+wheel 1
+press center
+wait 300
+shot 109_night_dialog.ppm
+press menu
+wait 500
+press menu
+wait 500
+press menu
+wait 500
+theme 1
+wait 300
+press menu
+wait 600
+wheel 2
+press center
+wait 900
+shot 110_mint_settings.ppm
+press menu
+wait 500
+press menu
+wait 500
+theme 2
+wait 300
+shot 111_sakura_home.ppm
+theme 4
+wait 300
+press center
+wait 700
+shot 112_candy_ring.ppm
+press menu
+wait 500
+theme 0
+wait 300
+gfxtest shapes.txt
+shot 130_gfx_shapes.ppm
+gfxtest pop.txt
+shot 131_gfx_pop.ppm
+gfxtest sprites.txt
+shot 132_gfx_sprites.ppm
+gfxtest bg.txt
+shot 133_gfx_bg.ppm
+gfxtest edge.txt
+shot 134_gfx_edge.ppm
+
+need 2 80
+need 1 40
+press center
+wait 700
+wheel 1
+press center
+wait 700
+press center
+wait 1900
+autocatch 1
+wait 12000
+shot 135_catch_bot_mid.ppm
+wait 19000
+shot 136_catch_bot_finish.ppm
+wait 2300
+shot 137_catch_bot_result.ppm
+wait 1200
+shot 138_catch_bot_result_done.ppm
+press center
+wait 700
+shot 139_catch_bot_back.ppm
+autocatch 0
+wait 1500
+need 2 80
+need 1 40
+press center
+wait 700
+wheel 1
+press center
+wait 700
+wheel 1
+press center
+wait 2900
+autorhythm 3
+wait 10000
+shot 140_rhythm_bot_mid.ppm
+wait 14000
+shot 141_rhythm_bot_late.ppm
+wait 10000
+shot 142_rhythm_bot_end.ppm
+wait 2500
+shot 143_rhythm_bot_result.ppm
+press center
+wait 700
+shot 144_rhythm_bot_back.ppm
+autorhythm 0
+wait 1500
+lang 1
+need 2 80
+press center
+wait 700
+wheel 1
+press center
+wait 700
+press center
+wait 1100
+shot 145_catch_fi_intro.ppm
+press menu
+wait 800
+lang 0
+wait 500
+lang 0
+theme 0
+lineage 4
+pet 0 2
+name Maple
+age 3
+need 0 82
+need 1 82
+need 2 82
+need 3 82
+need 4 82
+clock 12:00
+wait 6000
+shot 160_home_edges.ppm
+press center
+wait 100
+shot 161_ring_100.ppm
+wait 100
+shot 162_ring_200.ppm
+press menu
+wait 500
+press menu
+wait 100
+shot 163_menu_100.ppm
+wait 100
+shot 164_menu_200.ppm
+wait 600
+press center
+wait 100
+shot 165_tree_100.ppm
+wait 100
+shot 166_tree_200.ppm
+wait 1000
+shot 167_tree_now.ppm
+wheel -1
+wait 120
+shot 168_tree_move.ppm
+wait 900
+wheel -3
+wait 1200
+shot 169_tree_first.ppm
+press menu
+wait 600
+theme 1
+lang 1
+wait 300
+press menu
+wait 600
+press center
+wait 400
+press center
+wait 100
+shot 170_status_100.ppm
+wait 100
+shot 171_status_200.ppm
+wait 900
+shot 172_fi_mint_status.ppm
+press menu
+wait 600
+press menu
+wait 600
+press center
+wait 1000
+shot 173_fi_mint_tree.ppm
+press menu
+wait 600
+wheel 1
+press center
+wait 1000
+wheel 9
+wait 900
+shot 174_fi_mint_settings_scrolled.ppm
+press menu
+wait 500
+press menu
+wait 500
+lang 0
+theme 3
+need 0 98
+need 2 20
+wait 300
+press center
+wait 600
+press center
+wait 150
+shot 175_night_feed_cards.ppm
+press center
+wait 150
+shot 176_night_full_refused.ppm
+wait 900
+shot 177_night_full_toast.ppm
+wait 3000
+pending 100 0
+wait 800
+shot 178_night_payout_100.ppm
+wait 700
+shot 179_night_payout_800.ppm
+wait 2500
+press center
+wait 1200
+pending 0 9
+wait 3000
+shot 180_night_payout_none.ppm
+press center
+wait 1200
+theme 0
+need 0 82
+need 2 82
+wait 300
+
+pet 0 2
+equip wallpaper wp_sky
+equip floor fl_check
+equip rug rug_star
+equip plant pl_cactus
+equip wall wall_lights
+clock 12:00
+wait 600
+shot 500_room_equip_day.ppm
+clock 20:30
+wait 800
+shot 501_room_lights_twilight.ppm
+equip wall wall_clock
+equip furn furn_lamp
+asleep 1
+clock 22:00
+wait 4500
+shot 502_room_lamp_asleep.ppm
+asleep 0
+equip furn furn_shelf
+clock 07:05
+wait 5000
+shot 503_room_morning_shelf.ppm
+equip wallpaper wp_mint
+equip floor fl_tatami
+equip rug rug_flower
+equip plant pl_monstera
+equip wall wall_poster
+equip furn furn_toys
+clock 08:00
+wait 1200
+shot 504_room_mint_toys.ppm
+pet 2 1
+mess 2
+clock 17:45
+wait 1500
+shot 505_room_young_dusk_mess.ppm
+pet 4 0
+mess 0
+clock 12:00
+wait 1500
+shot 506_room_baby_day.ppm
+roomshot 507_room_side_adult.ppm side 80
+roomshot 508_room_bed_adult.ppm bed
+pet 1 2
+equip wallpaper wp_night
+equip wall none
+equip furn none
+equip plant none
+roomshot 509_room_side_night.ppm side 80
+roomshot 510_room_pan_half.ppm home 40
+roomshot 511_room_home.ppm home
+
+clock 12:00
+pet 0 2
+need 0 82
+need 1 82
+need 2 82
+need 3 82
+need 4 82
+mess 0
+wait 1500
+walk 1.0 0.7
+wait 350
+shot 300_walk_right_a.ppm
+wait 350
+shot 301_walk_right_b.ppm
+wait 1500
+shot 302_walk_arrived.ppm
+walk -1.0 -0.1
+wait 450
+shot 303_walk_left.ppm
+wheel 3
+wait 250
+shot 304_stroke_mid_walk.ppm
+wait 1800
+walk 0 0.15
+wait 2500
+booroll 10
+press play
+wait 600
+shot 305_boo_cower.ppm
+wait 1400
+shot 306_boo_peek.ppm
+wait 1200
+shot 307_boo_giggle.ppm
+wait 2500
+booroll 30
+press play
+wait 1100
+shot 308_boo_rofl_a.ppm
+wait 700
+shot 309_boo_rofl_b.ppm
+wait 3500
+booroll 80
+press play
+wait 450
+shot 310_boo_jump.ppm
+wait 2500
+booroll
+sick
+wait 1200
+shot 311_sick_idle_ice.ppm
+press play
+wait 350
+shot 312_sick_flinch.ppm
+wait 2000
+mess 2
+need 0 15
+wait 500
+shot 313_stink_thought.ppm
+press center
+wait 700
+press center
+wait 700
+press center
+wait 650
+shot 314_feed_bowl_pop.ppm
+wait 1800
+shot 315_feed_eating.ppm
+wait 1300
+shot 316_feed_yum.ppm
+wait 4000
+press center
+wait 700
+wheel 2
+wait 300
+press center
+wait 1500
+shot 317_clean_bubbles.ppm
+wait 1600
+shot 318_clean_sparkle.ppm
+wait 4000
+sick
+need 4 20
+press center
+wait 700
+wheel 3
+wait 300
+press center
+wait 500
+shot 319_med_gulp.ppm
+wait 1300
+shot 320_med_joy.ppm
+wait 4000
+need 0 15
+walk 1.0 0.5
+wait 900
+press center
+wait 700
+press center
+wait 700
+press center
+wait 1200
+shot 321_feed_walks_to_rug.ppm
+wait 5000
+need 0 82
+need 3 82
+wait 500
+
+pet 0 2
+equip wallpaper wp_peach
+equip floor fl_oak
+equip rug rug_cream
+equip plant pl_fern
+equip wall none
+equip furn none
+clock 20:30
+press play
+wait 2500
+asleep 1
+wait 600
+shot 512_sleep_walk.ppm
+wait 1200
+shot 513_sleep_arrived.ppm
+wait 400
+shot 514_sleep_glide.ppm
+wait 2000
+shot 515_sleep_bed_view.ppm
+press play
+wait 500
+shot 516_sleep_stir_bed.ppm
+equip hat hat_straw
+wait 400
+shot 517_sleep_bed_clothes.ppm
+equip hat none
+clock 06:00
+press play
+wait 1500
+shot 518_sleep_dawn_0600.ppm
+asleep 0
+clock 07:05
+wait 450
+shot 519_wake_lights.ppm
+wait 450
+shot 520_wake_glide.ppm
+wait 700
+shot 521_wake_walk.ppm
+wait 4500
+shot 522_wake_home_0705.ppm
+clock 17:45
+press play
+wait 2500
+asleep 1
+wait 5500
+shot 523_nap_dusk_lights_off.ppm
+asleep 0
+wait 5000
+shot 524_nap_over_dusk.ppm
+
+clock 12:00
+need 0 90
+need 1 90
+need 2 90
+need 3 90
+need 4 90
+coins 50
+press prev
+wait 1500
+shot 600_wardrobe_room.ppm
+wheel 1
+wait 400
+shot 601_wardrobe_room_row2.ppm
+press prev
+wait 1800
+shot 602_wardrobe_clothes_empty.ppm
+press prev
+wait 1800
+shot 603_wardrobe_acc_empty.ppm
+press prev
+wait 1800
+shot 604_wardrobe_themes.ppm
+press prev
+wait 250
+shot 605_wardrobe_nudge_end.ppm
+press next
+press next
+press next
+press next
+wait 2500
+shot 606_wardrobe_left.ppm
+press next
+wait 1500
+shot 607_shop_room.ppm
+press center
+wait 150
+shot 608_shop_cant_afford.ppm
+wait 700
+coins 600
+press center
+wait 500
+shot 609_shop_confirm.ppm
+press center
+wait 200
+shot 610_shop_bought.ppm
+wait 500
+shot 611_shop_bought_toast.ppm
+wait 2000
+press next
+wait 1800
+shot 612_shop_clothes_try_on.ppm
+wheel 1
+wait 600
+shot 613_shop_clothes_row2.ppm
+press center
+wait 400
+press center
+wait 250
+shot 614_shop_bought_clothes.ppm
+wait 2500
+press next
+wait 1800
+shot 615_shop_acc.ppm
+wheel 2
+wait 700
+shot 616_shop_acc_row3.ppm
+press next
+wait 1800
+wheel 1
+wait 700
+shot 617_shop_theme_preview.ppm
+press center
+wait 400
+press center
+wait 300
+shot 618_shop_theme_bought.ppm
+wait 2500
+press menu
+wait 1800
+shot 619_shop_left.ppm
+lang 1
+press next
+wait 1500
+shot 620_shop_fi.ppm
+press menu
+wait 1500
+lang 0
+own pl_cactus
+own wall_poster
+own furn_toys
+own hat_beanie
+own out_sailor
+press prev
+wait 1500
+wheel 5
+wait 1200
+shot 621_wardrobe_plant_closeup.ppm
+press center
+wait 300
+shot 622_wardrobe_plant_put.ppm
+press center
+wait 400
+shot 623_wardrobe_in_use.ppm
+wheel 1
+wait 1200
+shot 624_wardrobe_wall_closeup.ppm
+wheel 1
+wait 1200
+shot 625_wardrobe_furn_closeup.ppm
+press prev
+wait 1800
+wheel 1
+wait 600
+shot 626_wardrobe_clothes_worn.ppm
+press center
+wait 300
+shot 627_wardrobe_take_off_quirk.ppm
+press center
+wait 300
+shot 628_wardrobe_put_on_again.ppm
+press menu
+wait 2500
+equip plant pl_fern
+equip wallpaper wp_peach
+equip hud hud_mochi
+wait 100
+place 0 0.15
+clock 17:45
+wait 1500
+
+pet 0 2
+need 0 90
+need 1 90
+need 2 90
+need 3 90
+need 4 90
+clock 22:00
+sick
+asleep 1
+wait 6000
+shot 630_bed_sick_sleep.ppm
+wait 1700
+shot 631_bed_sick_sleep_b.ppm
+wait 2300
+shot 632_bed_sick_sleep_c.ppm
+asleep 0
+pet 0 2
+clock 17:45
+wait 1500
+
+lang 0
+theme 0
+need 0 90
+need 1 90
+need 2 90
+need 3 90
+need 4 90
+wait 5000
+press menu
+wait 700
+wheel 2
+press center
+wait 700
+wheel 9
+wait 500
+shot 700_settings_bottom.ppm
+fps on
+wait 900
+shot 701_fps_on_settings.ppm
+press menu
+wait 700
+shot 702_debug_menu.ppm
+press menu
+wait 900
+shot 703_debug_home.ppm
+need 2 80
+press center
+wait 700
+wheel 1
+press center
+wait 700
+shot 704_debug_play_cards.ppm
+press center
+wait 2500
+shot 705_debug_catch.ppm
+press menu
+wait 500
+shot 706_debug_catch_quit.ppm
+wait 900
+press menu
+wait 700
+shot 707_debug_menu_list.ppm
+wheel 2
+press center
+wait 700
+wheel 9
+lang 1
+wait 700
+shot 708_debug_row_fi.ppm
+lang 0
+press menu
+wait 600
+press menu
+wait 600
+fps off
+wait 600
+
+hold play 3000
+wait 700
+shot 95_power_dialog.ppm
+press center
+wait 600
+shot 96_power_cancelled.ppm
+hold play 3000
+wait 700
+wheel -1
+wait 300
+shot 97_power_turnoff.ppm
+press center

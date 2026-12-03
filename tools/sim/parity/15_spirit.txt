@@ -1,0 +1,32 @@
+seed 15
+time 2027-03-03 07:00:00
+newpet dog
+tick 1
+sample 600
+run 36000
+act pray
+run 3600
+act bible
+run 1800
+act pray
+act pray
+act pray
+run 7200
+set need spirit 44
+run 3600
+set need spirit 100
+set need hunger 100
+set need happy 100
+set need clean 100
+set need energy 100
+run 25200
+act wake
+take
+set need spirit 30
+set need hunger 100
+set need happy 100
+set need clean 100
+run 54000
+jump 259200
+act bible
+run 1200

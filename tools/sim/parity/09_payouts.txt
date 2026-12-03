@@ -1,0 +1,25 @@
+seed 9
+time 2027-03-01 07:00:00
+newpet dog
+tick 1
+sample 1800
+repeat 6
+run 1800
+take
+act meal
+act clean
+run 14400
+act meal
+act played 1
+run 21600
+act meal
+act snack
+run 7200
+act clean
+act meal
+act stroke
+run 5400
+run 1800
+run 28800
+end
+take

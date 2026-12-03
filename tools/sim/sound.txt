@@ -1,0 +1,24 @@
+sound on
+sfx select
+wait 300
+sfx fanfare
+wait 1500
+sfx bubble
+wait 300
+sfx bubble
+wait 300
+sfx eat
+wait 600
+sfx kick
+wait 200
+sfx hat
+wait 200
+note 523 220
+wait 300
+note 1319
+wait 300
+sfx bigLaugh
+wait 400
+sound off
+sfx tick
+wait 300

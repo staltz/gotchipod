@@ -1,0 +1,25 @@
+seed 11
+time 2027-03-01 20:00:00
+newpet parrot
+set need hunger 100
+set need happy 100
+set need energy 100
+set need clean 100
+set need health 100
+tick 1
+sample 600
+run 5400
+shift 36000
+take
+run 3600
+shift -7200
+run 7200
+shift 86400
+run 3600
+take
+run 36000
+shift -172800
+run 36000
+take
+act sleep
+run 3600

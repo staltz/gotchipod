@@ -1,0 +1,90 @@
+wander off
+wait 600
+press center
+wait 800
+press center
+wait 5200
+press center
+wait 1500
+name Mochi
+clock 12:00
+wait 500
+need 5 20
+need 0 70
+press center
+wait 700
+press center
+wait 900
+shot s01_status_spirit_low.ppm
+press menu
+wait 500
+need 5 90
+press center
+wait 700
+press center
+wait 900
+shot s02_status_spirit_good.ppm
+press menu
+wait 600
+need 5 30
+press center
+wait 700
+wheel 5
+wait 500
+shot s03_ring_spirit.ppm
+press center
+wait 150
+shot s04_choice_in.ppm
+wait 700
+shot s05_choice_pray.ppm
+wheel 1
+wait 400
+shot s06_choice_bible.ppm
+wheel -1
+wait 300
+press center
+wait 2000
+shot s07_walk_to_middle.ppm
+wait 1200
+shot s08_pray_a.ppm
+wait 600
+shot s09_pray_b.ppm
+wait 600
+shot s10_pray_c.ppm
+wait 1500
+shot s11_pray_end.ppm
+wait 2500
+shot s12_after_pray.ppm
+need 5 20
+press center
+wait 700
+wheel 5
+wait 300
+press center
+wait 700
+wheel 1
+wait 300
+press center
+wait 3200
+shot s13_read_a.ppm
+wait 700
+shot s14_read_b.ppm
+wait 700
+shot s15_read_c.ppm
+wait 700
+shot s16_read_d.ppm
+wait 1500
+shot s17_read_end.ppm
+wait 3000
+shot s18_after_read.ppm
+need 5 20
+wait 4000
+shot s19_home_thought.ppm
+pending 100 0
+wait 3800
+shot s20_payout_all_good.ppm
+press center
+wait 2000
+pending 0 32
+wait 3800
+shot s21_payout_spirit_low.ppm

@@ -1,0 +1,12 @@
+backup/
+
+build/
+
+__pycache__/
+tools/bake/node_modules/
+
+.claude/worktrees/
+
+dist/
+
+.DS_Store

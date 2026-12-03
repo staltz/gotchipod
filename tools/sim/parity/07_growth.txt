@@ -1,0 +1,21 @@
+seed 7
+time 2027-03-01 07:00:00
+lifespan 1w
+newpet lion
+tick 1
+sample 3600
+repeat 8
+run 21600
+act meal
+act clean
+act played 0.75
+run 14400
+act meal
+act snack
+act stroke
+run 14400
+act meal
+act clean
+run 36000
+take
+end

@@ -1,0 +1,20 @@
+seed 4
+time 2027-03-01 13:00:00
+newpet squirrel
+set need energy 30
+tick 1
+sample 300
+act sleep
+run 14400
+set need energy 85
+act sleep
+run 7200
+act wake
+run 3600
+run 21600
+act sleep
+run 3600
+act wake
+run 600
+act sleep
+run 43200

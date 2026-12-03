@@ -1,0 +1,41 @@
+species 5
+stage 2
+coat 2
+go
+wait 300
+sim: pending 100 0
+proto: tama.G.s.pending = { key: 'x', ok: true, lows: [], good: { hunger: true, happy: true, energy: true, clean: true, health: true }, payAt: 0, owed: 100 }
+wait 1500
+shot payout
+wait 1500
+shot payout2
+press center
+wait 2500
+shot paid
+sim: sick
+proto: tama.G.s.pet.sick = true
+wait 2500
+shot sick
+press center
+wait 600
+wheel -2
+wait 400
+shot ring_med
+press center
+wait 2500
+shot medicine
+wait 4000
+shot cured
+sim: mess 2
+proto: tama.G.s.pet.messes = 2
+wait 2500
+shot mess
+press center
+wait 600
+wheel 3
+wait 300
+press center
+wait 3000
+shot tidy
+wait 4000
+shot tidied

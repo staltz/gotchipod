@@ -1,0 +1,15 @@
+seed 8
+time 2027-03-01 07:00:00
+lifespan manual
+newpet squirrel
+tick 1
+sample 7200
+repeat 25
+run 28800
+act meal
+act clean
+run 28800
+act meal
+act snack
+run 28800
+end

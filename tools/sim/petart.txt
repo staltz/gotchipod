@@ -1,0 +1,229 @@
+wander off
+wait 600
+press center
+wait 800
+press center
+wait 5200
+press center
+wait 1500
+name -
+clock 12:00
+
+pastrip food
+
+pet 0 2 0
+wear out_sailor
+wear neck_scarf
+wear hat_beanie
+wear face_sun
+wait 500
+pastrip walk 0 0
+shot a01_dog_walk_neutral.ppm
+pastrip walk 1 0
+shot a02_dog_walk_smile.ppm
+pastrip walk 2 1
+shot a03_dog_walk_sad_blink.ppm
+pastrip walk 4 0
+shot a04_dog_walk_sick.ppm
+pastrip run 0
+shot a05_dog_run.ppm
+pastrip run 1
+shot a05b_dog_run_eat.ppm
+pastrip dance 0
+shot a06_dog_dance_up.ppm
+pastrip dance 2
+shot a06b_dog_dance_smile.ppm
+pastrip extras
+shot a07_dog_extras.ppm
+pastrip spirit
+shot a07b_dog_spirit.ppm
+pastrip portrait
+shot a08_dog_portrait_worn.ppm
+
+pet 1 0 0
+equip outfit none
+equip neck none
+equip hat none
+equip face none
+wait 500
+pastrip walk 0 0
+shot a09_bunny_baby_walk.ppm
+pastrip run 1
+shot a10_bunny_baby_run.ppm
+pet 2 1 0
+wait 500
+pastrip walk 1 0
+shot a11_lion_young_walk_smile.ppm
+pastrip dance 1
+shot a12_lion_young_dance.ppm
+pet 3 2 0
+wait 500
+pastrip walk 3 1
+shot a13_squirrel_adult_walk_tired_blink.ppm
+pastrip extras
+shot a14_squirrel_adult_extras.ppm
+pet 5 1 0
+wear hat_crown
+wear neck_bell
+wait 500
+pastrip portrait
+shot a15_llama_young_portrait_worn.ppm
+pet 4 2 0
+wear out_rain
+wear face_round
+wait 500
+pastrip walk 0 0
+shot a16_capybara_adult_walk_dressed.ppm
+
+lineage 2
+wear 1 -1
+wear 3 -1
+lineage 2
+pet 1 2 0
+name Maple
+wear out_sailor
+wear hat_beanie
+wear neck_scarf
+wait 6000
+press menu
+wait 700
+press center
+wait 1200
+shot x01_tree_now_dressed.ppm
+wheel -1
+wait 1000
+shot x02_tree_ancestor.ppm
+wheel -1
+wait 1000
+shot x03_tree_lion.ppm
+wheel -1
+wait 1000
+shot x04_tree_first.ppm
+press menu
+wait 600
+press menu
+wait 600
+
+pet 0 2 0
+need 0 90
+need 1 90
+need 2 90
+need 3 90
+need 4 90
+wear out_sailor
+wear neck_scarf
+wear hat_beanie
+wear face_sun
+place 0 0.15
+wait 1500
+walk 1.0 0.15
+wait 500
+shot x05_walk_right.ppm
+wait 1800
+walk 1.0 0.75
+wait 450
+shot x06_walk_toward_camera.ppm
+wait 1800
+walk -1.0 0.75
+wait 500
+shot x07_walk_left.ppm
+wait 2200
+walk -0.6 -0.15
+wait 500
+shot x08_walk_away_left.ppm
+wait 1800
+walk 0.4 -0.15
+wait 600
+shot x09_walk_away_right.ppm
+wait 1800
+walk 0 0.15
+wait 3000
+press play
+wait 5000
+press play
+wait 1000
+press play
+press play
+press play
+press play
+wait 600
+shot x10_huff.ppm
+wait 5000
+shot x11_huff_still_turned.ppm
+wheel 2
+wait 500
+shot x12_after_stroke_front.ppm
+sick
+wait 1500
+wheel 3
+wait 300
+shot x13_sick_joy_a.ppm
+wait 250
+shot x14_sick_joy_b.ppm
+pet 0 2 0
+wear out_sailor
+wear neck_scarf
+wear hat_beanie
+wear face_sun
+need 0 90
+need 1 40
+need 2 80
+need 3 90
+need 4 90
+wait 800
+press center
+wait 700
+wheel 1
+press center
+wait 700
+press center
+wait 2700
+shot x15_catch_go.ppm
+wheel 8
+wait 500
+shot x16_catch_run_right.ppm
+wheel -14
+wait 500
+shot x17_catch_run_left.ppm
+wait 1500
+autocatch 1
+wait 9000
+shot x18_catch_bot_a.ppm
+wait 130
+shot x19_catch_bot_b.ppm
+wait 130
+shot x20_catch_bot_c.ppm
+wait 21000
+wait 2300
+press center
+wait 1500
+shot x21_home_after_catch.ppm
+autocatch 0
+need 2 80
+need 1 40
+press center
+wait 700
+wheel 1
+press center
+wait 700
+wheel 1
+press center
+wait 2900
+shot x22_rhythm_go.ppm
+autorhythm 3
+wait 5000
+shot x23_rhythm_a.ppm
+wait 130
+shot x24_rhythm_b.ppm
+wait 130
+shot x25_rhythm_c.ppm
+wait 130
+shot x26_rhythm_d.ppm
+wait 130
+shot x27_rhythm_e.ppm
+wait 28000
+press center
+wait 1500
+press center
+wait 1000
+autorhythm 0
