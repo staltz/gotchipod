@@ -1881,7 +1881,9 @@ int gfx_present(int force) {
     return SW * SH;
 #endif
     pr_n = 0;
+#if TAMA_DBG
     u32 pt0 = plat_us();
+#endif
     prect_t open[PR_MAXOPEN];
     for (int by = 0; by <= SH; by += 8) {
         int run[PR_MAXRUNS][2], nr = 0;

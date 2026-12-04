@@ -261,10 +261,7 @@ void dbg_prof_print(dbg_out_t *o) {
     npz = 0; pz_frames = 0; pz_frame++; pz_worst = 0;
 }
 
-#ifndef TAMA_BUILD_INFO
-#define TAMA_BUILD_INFO "sim"
-#endif
-const char *dbg_version(void) { return "tama-os " TAMA_BUILD_INFO " " __DATE__ " " __TIME__; }
+const char *dbg_version(void) { return os_version(); }
 
 enum { S_WAIT, S_FRAME };
 typedef struct { u8 kind, started; u32 held, press, a, end; int wheel; } step_t;

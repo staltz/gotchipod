@@ -76,7 +76,7 @@ def save_frame(path, data):
 def find_port():
     ports = sorted(glob.glob("/dev/cu.usbmodem*"))
     if not ports:
-        raise LinkError("no /dev/cu.usbmodem* port: is the iPod running a TAMA_USB build and connected? "
+        raise LinkError("no /dev/cu.usbmodem* port: is the iPod running a TAMA_USB=1 build and connected? "
                         "(or pass --port, e.g. the path printed by `build/tama_sim --serve`)")
     if len(ports) > 1:
         raise LinkError("several ports (%s): pass --port" % ", ".join(ports))

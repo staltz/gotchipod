@@ -741,6 +741,10 @@ def build_id(image: str) -> Optional[str]:
         return None
     return m.group(1).decode() if m else None
 
+def build_has_usb(image: str) -> bool:
+    bid = build_id(image)
+    return bool(bid and bid.endswith("-usb1"))
+
 def game_build(line: str) -> str:
     parts = line.split()
     return parts[1] if len(parts) > 1 and parts[0] == "tama-os" else line
@@ -1143,8 +1147,12 @@ def cmd_install(ctx: Ctx) -> int:
         say("  The game files are on the iPod. %s" % ("Restart the iPod (hold MENU and the centre button) to start GotchiPod."
                                                          if not ctx.skip_bootloader else ""))
         return EXIT_OK
-    step(5, total, "Waiting for GotchiPod to start")
-    wait_for_game(ctx)
+    if build_has_usb(bundle.rockbox_ipod):
+        step(5, total, "Waiting for GotchiPod to start")
+        wait_for_game(ctx)
+    else:
+        step(5, total, "Done")
+        say("  Look at the iPod's screen: it should restart into GotchiPod in a few seconds.")
     say("")
     say("Done. GotchiPod is on the iPod. Hold MENU while it starts to use Apple's software instead; "
         "./install uninstall removes the bootloader.")

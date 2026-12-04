@@ -559,6 +559,47 @@ class Installing(unittest.TestCase):
         self.assertTrue(marker_at_send["bootloader_attempted_at"])
         self.assertEqual(self.read("rockbox.ipod"), self.read_bundle("rockbox.ipod"))
 
+    def test_dfu_install_only_waits_for_usb_game_on_usb1_builds(self):
+        vol, bundle_dir = self.vol, self.bundle
+
+        class Scripted(G.Host):
+            def __init__(self):
+                super().__init__(allow_send=True)
+
+            def usb_devices(self):
+                return [G.UsbDevice(0x1262, "iPod", [vol], "MS-DOS FAT32")]
+
+            def volume_mounts(self):
+                return []
+
+            def apple_usb_pids(self):
+                return [0x1223]
+
+            def kill_agent(self):
+                pass
+
+            def sync(self):
+                pass
+
+            def eject(self, mount):
+                return True
+
+            def run_streaming(self, argv, prefix="    | "):
+                return 0
+
+        for tag, expect_wait in (("usb0", False), ("usb1", True)):
+            with open(os.path.join(bundle_dir, "rockbox.ipod"), "wb") as f:
+                f.write(os.urandom(1000) + ("tama-os abc123-saverw-%s\0" % tag).encode() + os.urandom(300000))
+            for p in (os.path.join(vol, ".gotchipod"), os.path.join(vol, "rockbox.ipod")):
+                if os.path.isdir(p):
+                    shutil.rmtree(p)
+                elif os.path.exists(p):
+                    os.remove(p)
+            with mock.patch.object(G, "wait_for_game", return_value=True) as w:
+                code, out, err = run_main(["install", "--yes", "--bundle", bundle_dir], host=Scripted(), system="Darwin")
+            self.assertEqual(code, 0, out + err)
+            self.assertEqual(w.called, expect_wait, tag)
+
     def test_failed_dfu_send_is_an_error_with_a_way_forward(self):
         vol = self.vol
 
@@ -683,7 +724,12 @@ class Installing(unittest.TestCase):
         with open(img, "wb") as f:
             f.write(os.urandom(1000) + b"tama-os abc123-saverw-usb1\0 Dec" + os.urandom(1000))
         self.assertEqual(G.build_id(img), "abc123-saverw-usb1")
+        self.assertTrue(G.build_has_usb(img))
         self.assertEqual(G.game_build("tama-os abc123-saverw-usb1 Dec  3 2026"), "abc123-saverw-usb1")
+        with open(img, "wb") as f:
+            f.write(os.urandom(1000) + b"tama-os abc123-saverw-usb0\0 Dec" + os.urandom(1000))
+        self.assertEqual(G.build_id(img), "abc123-saverw-usb0")
+        self.assertFalse(G.build_has_usb(img))
 
 class CommandLine(unittest.TestCase):
     def test_no_command_means_install(self):

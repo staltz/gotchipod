@@ -31,8 +31,8 @@ case "${TAMA_SAVE:-rw}" in
   *) echo "TAMA_SAVE must be off, ro or rw" >&2; exit 2 ;;
 esac
 echo "   saving: ${TAMA_SAVE:-rw}"
-case "${TAMA_USB:-1}" in
-  0|1) USB=${TAMA_USB:-1} ;;
+case "${TAMA_USB:-0}" in
+  0|1) USB=${TAMA_USB:-0} ;;
   *) echo "TAMA_USB must be 0 or 1" >&2; exit 2 ;;
 esac
 echo "   usb debug link: $USB"

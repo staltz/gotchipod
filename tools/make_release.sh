@@ -16,6 +16,9 @@ BOOT=vendor/rockbox/bootloader-ipodnano3g.ipod
 TOOL=build/rockbox/mks5lboot
 
 [ -f "$GAME_IMG" ] && [ -f "$GAME_ART" ] || fail "the game is not built (missing $GAME_IMG or $GAME_ART). Run ./tools/build_os.sh first."
+if grep -aEq 'tama-os [^ ]*-usb1' "$GAME_IMG"; then
+  fail "$GAME_IMG was built with TAMA_USB=1 (USB debug link enabled). Rebuild with ./tools/build_os.sh first."
+fi
 [ -f "$BOOT" ] || fail "missing $BOOT"
 if [ ! -x "$TOOL" ]; then
   echo "make_release: building mks5lboot first (tools/build_mks5lboot.sh)"

@@ -11,7 +11,7 @@ its baked art, and runs the full game at 30 fps (DMA page flips, sprite cache,
 occlusion): home screen and lighting, stroking, Boo!, care ring (including
 Spirit), wardrobe and shop with baked camera views, life events and naming,
 Catch and Rhythm mini-games, headphone audio and piezo clicker, flash saving to
-`/TAMASAVE.BIN`, and a USB CDC-ACM debug link (`tools/tama.py`). Every screen
+`/TAMASAVE.BIN`, and an opt-in USB CDC-ACM debug link (`TAMA_USB=1`, `tools/tama.py`). Every screen
 and care action is also checked in a deterministic desktop simulator that runs
 the same C code.
 
@@ -1134,9 +1134,9 @@ during a page transition.
 The firmware can enumerate over USB as a serial port and take the same command language as the
 simulator's script files, so a program on the Mac can press buttons, read the state, take a screenshot,
 read the log, dump RAM and load a new build, with the iPod in its normal running mode (no disk mode, no
-DFU). `tools/tama.py` is the Mac side. It is built in by default (`TAMA_USB=1`); `TAMA_USB=0 ./tools/build_os.sh`
-leaves out all of it (no driver, no interpreter, no vectors, no crash console: the image is 46 KB smaller and
-`nm` shows no `usb_`, `dbg_` or `crash_` symbol).
+DFU). `tools/tama.py` is the Mac side. It is opt-in (`TAMA_USB=0` is the default, so normal builds leave out
+all of it: no driver, no interpreter, no vectors, no crash console, the image is ~46 KB smaller, and `nm`
+shows no `usb_`, `dbg_` or `crash_` symbol). Build with `TAMA_USB=1 ./tools/build_os.sh` to include it.
 
 **It writes no flash.** `run` copies into RAM only. In a `TAMA_SAVE=rw` build the game commands (`coins`, `pet`,
 `advance`, `equip`, ...) change the real game and the game saves after them as it does after any change, so
@@ -1145,7 +1145,7 @@ leaves out all of it (no driver, no interpreter, no vectors, no crash console: t
 ### Using it
 
 ```bash
-./tools/build_os.sh                      # TAMA_USB=1 is the default
+TAMA_USB=1 ./tools/build_os.sh           # opt in to the USB debug link (default is TAMA_USB=0)
 python3 tools/tama.py ping               # the port is found as /dev/cu.usbmodem*; --port PATH to choose
 python3 tools/tama.py about              # the About text, now with a "USB ..." line
 python3 tools/tama.py state | perf | log [-f] | usb | crash | reboot
@@ -1262,7 +1262,7 @@ asleep in the bed view: work per frame 19.4 ms on average, 73 of 988 frames over
 a VBUS read over I2C can take 3.7 ms. Not yet tried: the crash console (`crashtest`), unplugging
 during a `shot`.
 
-1. `TAMA_SAVE=ro ./tools/build_os.sh`, install `rockbox.ipod` (+ `TAMAART.BIN`) as usual (disk mode). Boot. Expect
+1. `TAMA_USB=1 TAMA_SAVE=ro ./tools/build_os.sh`, install `rockbox.ipod` (+ `TAMAART.BIN`) as usual (disk mode). Boot. Expect
    the game as before, and the About screen's last line "USB no VBUS" (cable out).
 2. Connect the cable directly to the Mac (no hub). Within a second the Mac lists a USB device "GotchiPod debug"
    (`system_profiler SPUSBDataType`, vendor 0x1209) and `/dev/cu.usbmodem*` appears. The game keeps running at 60

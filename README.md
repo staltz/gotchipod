@@ -76,7 +76,7 @@ The iPod has no graphics chip, so it can't render 3D. Instead:
 
 1. **Prototype** ([`prototype/`](prototype)): the game in three.js, the source of truth for design and art.
 2. **Bake** ([`tools/bake/`](tools/bake)): headless Chromium renders the prototype's own room, pets, clothes, icons and fonts into sprites, dithered to the panel's colours and packed with LZMA.
-3. **Firmware** ([`payload/os/`](payload/os)): the same game in C with a 2D compositor, loaded by the Rockbox bootloader. A desktop simulator runs the same code, and a USB link ([`tools/tama.py`](tools/tama.py)) takes screenshots and presses buttons on the device.
+3. **Firmware** ([`payload/os/`](payload/os)): the same game in C with a 2D compositor, loaded by the Rockbox bootloader. A desktop simulator runs the same code, and an opt-in USB debug link (`TAMA_USB=1`, [`tools/tama.py`](tools/tama.py)) takes screenshots and presses buttons on the device.
 
 Firmware architecture, build details, and hardware notes are in [docs/FIRMWARE-PORT.md](docs/FIRMWARE-PORT.md).
 

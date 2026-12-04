@@ -138,6 +138,10 @@ static void settings_watch(u32 ms) {
     if (set_pend && (s32)(ms - set_due) >= 0) { set_pend = 0; game_save(); plat_save_flush(1); }
 }
 const char *os_screen_state(void) { return !screen_on ? "off" : dimmed ? "dim" : "on"; }
+#ifndef TAMA_BUILD_INFO
+#define TAMA_BUILD_INFO "sim"
+#endif
+const char *os_version(void) { return "tama-os " TAMA_BUILD_INFO " " __DATE__ " " __TIME__; }
 void os_idle_info(unsigned *idle_ms, int *touching, int *awake) { *idle_ms = plat_ms() - last_input; *touching = last_touching; *awake = ui_keep_awake(); }
 
 static void wake_screen(void) {
@@ -171,7 +175,9 @@ static void idle_work(u32 until_ms) {
         if (!more) break;
     }
     assets_step_cap(3000);
+#if TAMA_DBG
     { s32 over = (s32)(plat_us() - t_end); dbg_prof("idle_over", 0, over > 0 ? (u32)over : 0); }
+#endif
 #endif
 }
 
@@ -241,24 +247,36 @@ void os_frame(void) {
 
     audio_frame(screen_on);
     if (screen_on) {
+#if TAMA_DBG
         static u32 prev_start_us;
         static int prev_on;
         u32 t0 = plat_us();
+#endif
         ui_update(ms);
+#if TAMA_DBG
         u32 t1 = plat_us();
+#endif
         plat_present_poll();
 #ifdef TAMA_HOST
         { static int scrub = -1; if (scrub < 0) { const char *e = getenv("TAMA_SIM_SCRUB"); scrub = e && *e == '1'; }
           if (scrub) { u16 *f = gfx_fb(); for (int i = 0; i < SW * SH; i++) f[i] = (u16)(0xF81F ^ (i * 2654435761u >> 20)); } }
 #endif
         ui_draw();
+#if TAMA_DBG
         u32 t2 = plat_us();
+#endif
         plat_audio_pump();
+#if TAMA_DBG
         int px = gfx_present(0);
+#else
+        gfx_present(0);
+#endif
         plat_audio_pump();
+#if TAMA_DBG
         u32 t3 = plat_us();
         dbg_note_phases(t1 - t0, t2 - t1, t3 - t2, (u32)px, prev_on && us0 - prev_start_us < 400000u ? us0 - prev_start_us : 0);
         prev_start_us = us0; prev_on = 1;
+#endif
         dbg_prof_frame();
         fps_note(us0, plat_us());
         dbg_note_frame(plat_ms() - ms);
